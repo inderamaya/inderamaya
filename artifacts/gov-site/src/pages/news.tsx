@@ -42,7 +42,7 @@ export default function News() {
 
       <div className="container mx-auto px-4 lg:px-8 pt-16">
         <div className="max-w-4xl mx-auto flex flex-col gap-8">
-          {n.items.map((item, idx) => (
+          {n.items.map((item: any, idx: number) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 10 }}
@@ -50,23 +50,34 @@ export default function News() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
             >
-              <Link href={`/news/${item.id}`} className="group block bg-white border border-border p-6 lg:p-8 hover:border-accent transition-colors" data-testid={`card-news-${item.id}`}>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
-                  <span className="font-mono text-xs font-semibold text-primary px-3 py-1 bg-secondary uppercase tracking-widest">
-                    {item.category}
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
-                    {item.date}
-                  </span>
-                </div>
-                <h2 className="font-serif text-2xl lg:text-3xl text-primary mb-4 group-hover:text-accent transition-colors">
-                  {item.title}
-                </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  {item.excerpt}
-                </p>
-                <div className="mt-6 flex items-center font-mono text-xs uppercase tracking-widest text-primary group-hover:text-accent">
-                  {n.readStatement} <ArrowRight className="w-4 h-4 ml-2" />
+              <Link href={`/news/${item.id}`} className="group block bg-card border border-border overflow-hidden hover:border-accent transition-colors" data-testid={`card-news-${item.id}`}>
+                <div className="flex flex-col md:flex-row">
+                  <div className="md:w-1/3 aspect-[16/10] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-border">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    />
+                  </div>
+                  <div className="md:w-2/3 p-6 lg:p-8">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                      <span className="font-mono text-[10px] font-semibold text-primary px-3 py-1 bg-secondary uppercase tracking-widest">
+                        {item.category}
+                      </span>
+                      <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                        {item.date}
+                      </span>
+                    </div>
+                    <h2 className="font-serif text-2xl lg:text-3xl text-primary mb-4 group-hover:text-accent transition-colors">
+                      {item.title}
+                    </h2>
+                    <p className="text-muted-foreground leading-relaxed text-sm lg:text-base">
+                      {item.excerpt}
+                    </p>
+                    <div className="mt-6 flex items-center font-mono text-[10px] uppercase tracking-widest text-primary group-hover:text-accent">
+                      {n.readStatement} <ArrowRight className="w-4 h-4 ml-2" />
+                    </div>
+                  </div>
                 </div>
               </Link>
             </motion.div>
