@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
-import { Search, FileText, Landmark, Shield, Plane, Book } from "lucide-react";
+import { Search, FileText, Landmark, Shield, Plane, Book, Activity, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import {
@@ -19,6 +19,8 @@ const iconMap: Record<string, React.ElementType> = {
   s5: Shield, s6: Shield,
   s7: Plane, s8: Plane,
   s9: Book,
+  healthcare: Activity,
+  education: GraduationCap,
 };
 
 export default function Services() {

@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,8 +16,15 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function News() {
+  const [searchQuery, setSearchQuery] = useState("");
   const { t } = useLanguage();
   const n = t.news;
+
+  const filteredNews = n.items.filter(item =>
+    item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    item.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="flex-1 w-full bg-background pb-20">
@@ -34,15 +43,31 @@ export default function News() {
           </Breadcrumb>
 
           <h1 className="font-serif text-4xl lg:text-5xl mb-4">{n.pageTitle}</h1>
-          <p className="text-white/70 font-light max-w-2xl">
+          <p className="text-white/70 font-light max-w-2xl mb-8">
             {n.pageDesc}
           </p>
+
+          <div className="relative max-w-xl">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+            <Input
+              type="text"
+              placeholder="Search news..."
+              className="pl-12 h-14 rounded-none border-white/20 focus-visible:ring-accent focus-visible:border-accent text-base bg-white/10 text-white placeholder:text-white/40"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 lg:px-8 pt-16">
         <div className="max-w-4xl mx-auto flex flex-col gap-8">
-          {n.items.map((item, idx) => (
+          {filteredNews.length === 0 ? (
+            <div className="text-center py-20 border border-border border-dashed">
+              <p className="text-muted-foreground font-mono text-sm uppercase tracking-widest">No news found matching your search.</p>
+            </div>
+          ) : (
+            filteredNews.map((item, idx) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 10 }}
@@ -70,7 +95,7 @@ export default function News() {
                 </div>
               </Link>
             </motion.div>
-          ))}
+          )))}
 
           {/* Pagination */}
           <div className="flex items-center justify-between border-t border-border pt-8 mt-8">
