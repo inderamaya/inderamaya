@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Search } from "@/components/search";
 import {
   Sheet,
   SheetClose,
@@ -85,6 +87,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <Search />
+            <ThemeToggle />
             <LanguageSwitcher />
             <div className="lg:hidden">
               <Sheet>

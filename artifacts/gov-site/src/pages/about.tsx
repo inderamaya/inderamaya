@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ChevronRight, BookOpen, Scroll, Flag, Map, Coins } from "lucide-react";
+import { ChevronRight, BookOpen, Scroll, Flag, Map, Coins, Plane } from "lucide-react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { useLanguage } from "@/i18n/LanguageContext";
 
-const subpageIcons = [BookOpen, Scroll, Flag, Map, Coins];
+const subpageIcons = [BookOpen, Scroll, Flag, Map, Coins, Plane];
 
 export default function About() {
   const { t } = useLanguage();
@@ -34,7 +34,7 @@ export default function About() {
             <h2 className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground mb-3">{a.exploreLabel}</h2>
             <p className="text-sm text-muted-foreground">{a.exploreDesc}</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-border border border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
             {a.subpages.map((sub, idx) => {
               const Icon = subpageIcons[idx];
               return (
