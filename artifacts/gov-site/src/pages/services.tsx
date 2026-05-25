@@ -50,8 +50,8 @@ export default function Services() {
             </BreadcrumbList>
           </Breadcrumb>
 
-          <h1 className="font-serif text-4xl lg:text-5xl text-primary mb-6">{s.pageTitle}</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl font-light mb-8">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-primary mb-6">{s.pageTitle}</h1>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl font-light mb-8">
             {s.pageDesc}
           </p>
 
@@ -59,6 +59,8 @@ export default function Services() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="text"
+              id="service-search"
+              aria-label={s.searchPlaceholder}
               placeholder={s.searchPlaceholder}
               className="pl-12 h-14 rounded-none border-primary/20 focus-visible:ring-accent focus-visible:border-accent text-base bg-white"
               value={searchQuery}

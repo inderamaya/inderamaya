@@ -34,11 +34,11 @@ export default function Home() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <h1 className="font-serif text-5xl lg:text-7xl font-normal leading-[1.1] mb-6 tracking-tight text-white">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-7xl font-normal leading-[1.1] mb-6 tracking-tight text-white">
               {h.heroTitle1} <br />
               <span className="text-white/70 italic">{h.heroItalic}</span> {h.heroTitle2}
             </h1>
-            <p className="text-lg lg:text-xl text-white/80 mb-10 max-w-2xl font-light leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-white/80 mb-10 max-w-2xl font-light leading-relaxed">
               {h.heroDesc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -59,7 +59,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
             <div>
               <h2 className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted-foreground mb-4">{h.sectionLabel}</h2>
-              <h3 className="font-serif text-4xl text-primary">{h.sectionTitle}</h3>
+              <h3 className="font-serif text-3xl sm:text-4xl text-primary">{h.sectionTitle}</h3>
             </div>
             <Link href="/services" className="text-sm font-mono tracking-wide text-primary hover:text-accent flex items-center gap-1 uppercase group" data-testid="link-view-all-services">
               {h.viewAll} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
